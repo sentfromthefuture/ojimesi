@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ojimesi Environmental Restoration</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --earth: #2C1A0E;
+    --moss: #3D5A2A;
+    --sage: #7A9B5F;
+    --leaf: #A8C97F;
+    --cream: #F5EDD8;
+    --sand: #E8D9B5;
+    --bark: #8B5E3C;
+    --mist: #D4E6C3;
+    --white: #FDFAF4;
+    --accent: #C8A84B;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--white);
+    color: var(--earth);
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; 
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(253,250,244,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(44,26,14,0.08);
+  }
+
+  .nav-logo {
+    display: flex; align-items: center; gap: 0.75rem;
+  }
+
+  .nav-logo-icon {
+    width: 38px; height: 38px;
+    background: var(--moss);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    color: white;
+    padding: 8px;
+  }
+
+  .nav-logo-icon svg { width: 100%; height: 100%; }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--earth);
+    line-height: 1.1;
+  }
+
+  .nav-logo-text span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sage);
+  }
+
+  .nav-links {
+    display: flex; gap: 2.5rem; list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    font-size: 0.85rem;
+    letter-spacing: 0.05em;
+    color: var(--earth);
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--moss); }
+
+  .nav-cta {
+    background: var(--moss);
+    color: var(--white) !important;
+    padding: 0.55rem 1.4rem;
+    border-radius: 100px;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--earth) !important; color: var(--white) !important; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    background: var(--earth);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* HERO SLIDESHOW */
+  .hero-slideshow {
+    position: absolute; inset: 0; z-index: 0;
+  }
+
+  .hero-slide {
+    position: absolute; inset: 0;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 1.4s ease;
+  }
+
+  .hero-slide.active { opacity: 1; }
+
+  .hero-slide::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(
+      to right,
+      rgba(20, 10, 5, 0.82) 0%,
+      rgba(20, 10, 5, 0.55) 50%,
+      rgba(20, 10, 5, 0.3) 100%
+    );
+  }
+
+  /* Slide dots */
+  .slide-dots {
+    position: absolute; bottom: 1.5rem; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 0.5rem; z-index: 3;
+  }
+
+  .slide-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: rgba(245,237,216,0.35);
+    border: none; cursor: pointer; padding: 0;
+    transition: background 0.3s, transform 0.3s;
+  }
+
+  .slide-dot.active {
+    background: var(--leaf);
+    transform: scale(1.3);
+  }
+
+  .hero-bg-pattern {
+    position: absolute; inset: 0; z-index: 1;
+    background-image:
+      radial-gradient(ellipse at 20% 50%, rgba(61,90,42,0.25) 0%, transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 8rem 4rem 4rem 4rem;
+    position: relative; z-index: 2; /* above slideshow */
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: rgba(168,201,127,0.15);
+    border: 1px solid rgba(168,201,127,0.3);
+    color: var(--leaf);
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    width: fit-content;
+    animation: fadeUp 0.8s ease both;
+  }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.8rem, 5vw, 4.5rem);
+    font-weight: 900;
+    color: var(--cream);
+    line-height: 1.05;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.8s 0.15s ease both;
+  }
+
+  .hero-h1 em {
+    font-style: italic;
+    color: var(--leaf);
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: rgba(245,237,216,0.7);
+    line-height: 1.8;
+    max-width: 420px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.8s 0.3s ease both;
+  }
+
+  .hero-actions {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.8s 0.45s ease both;
+  }
+
+  .btn-primary {
+    background: var(--leaf);
+    color: var(--earth);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover { background: var(--accent); transform: translateY(-2px); }
+
+  .btn-outline {
+    border: 1px solid rgba(245,237,216,0.4);
+    color: var(--cream);
+    padding: 0.9rem 2rem;
+    border-radius: 100px;
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: all 0.2s;
+  }
+
+  .btn-outline:hover { border-color: var(--leaf); color: var(--leaf); }
+
+  .hero-right {
+    position: relative; z-index: 2;
+    display: flex; align-items: center; justify-content: center;
+    padding: 8rem 4rem 4rem 2rem;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .hero-plant-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;
+    width: 100%; max-width: 460px;
+  }
+
+  .hero-plant-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(168,201,127,0.2);
+    border-radius: 16px;
+    padding: 1.5rem;
+    backdrop-filter: blur(8px);
+    transition: transform 0.3s, background 0.3s;
+    cursor: pointer;
+  }
+
+  .hero-plant-card:hover {
+    transform: translateY(-4px);
+    background: rgba(168,201,127,0.12);
+  }
+
+  .hero-plant-card.large {
+    grid-column: span 2;
+    display: flex; gap: 1.5rem; align-items: center;
+  }
+
+  .plant-emoji {
+    width: 100%; height: 90px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .hero-plant-card.large .plant-emoji {
+    width: 80px; height: 80px;
+    border-radius: 12px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .plant-card-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1rem;
+    color: var(--cream);
+    margin-bottom: 0.25rem;
+  }
+
+  .plant-card-price {
+    font-size: 0.8rem;
+    color: var(--leaf);
+    font-weight: 600;
+  }
+
+  .plant-card-tag {
+    display: inline-block;
+    background: rgba(200,168,75,0.2);
+    color: var(--accent);
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.2rem 0.6rem;
+    border-radius: 100px;
+    margin-top: 0.4rem;
+  }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    animation: fadeUp 0.8s 0.6s ease both;
+    position: relative; z-index: 2;
+    padding: 0 4rem;
+  }
+
+  .stat { text-align: center; }
+
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--leaf);
+    font-weight: 700;
+    display: block;
+  }
+
+  .stat-label {
+    font-size: 0.72rem;
+    color: rgba(245,237,216,0.5);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* SECTIONS */
+  section { padding: 6rem 4rem; }
+
+  .section-label {
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 3.5vw, 3rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1.25rem;
+  }
+
+  .section-desc {
+    font-size: 1rem;
+    color: #5a4a3a;
+    line-height: 1.8;
+    max-width: 560px;
+  }
+
+  /* CATALOG */
+  #catalog {
+    background: var(--cream);
+  }
+
+  .catalog-header {
+    display: flex; align-items: flex-end; justify-content: space-between;
+    margin-bottom: 3rem; flex-wrap: wrap; gap: 1.5rem;
+  }
+
+  .filter-tabs {
+    display: flex; gap: 0.5rem; flex-wrap: wrap;
+    margin-top: 1.5rem;
+  }
+
+  .filter-tab {
+    padding: 0.45rem 1.1rem;
+    border-radius: 100px;
+    border: 1px solid rgba(44,26,14,0.2);
+    background: transparent;
+    font-size: 0.8rem;
+    color: var(--earth);
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .filter-tab.active, .filter-tab:hover {
+    background: var(--moss);
+    color: white;
+    border-color: var(--moss);
+  }
+
+  .catalog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .plant-card {
+    background: var(--white);
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s, box-shadow 0.3s;
+    border: 1px solid rgba(44,26,14,0.06);
+  }
+
+  .plant-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(44,26,14,0.12);
+  }
+
+  .plant-card-img {
+    height: 200px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .plant-card-img img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+
+  .plant-card:hover .plant-card-img img { transform: scale(1.06); }
+
+  .bg-mist { background: linear-gradient(135deg, #D4E6C3, #E8F5D9); }
+  .bg-sand { background: linear-gradient(135deg, #E8D9B5, #F5EDD8); }
+  .bg-bark { background: linear-gradient(135deg, #D4B896, #E8D4B8); }
+  .bg-blue { background: linear-gradient(135deg, #C3D4E6, #D9E8F5); }
+
+  .badge-new, .badge-popular, .badge-eco {
+    position: absolute; top: 1rem; right: 1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.25rem 0.65rem;
+    border-radius: 100px;
+    font-weight: 600;
+  }
+
+  .badge-new { background: var(--accent); color: var(--earth); }
+  .badge-popular { background: var(--moss); color: white; }
+  .badge-eco { background: var(--sage); color: white; }
+
+  .plant-card-body { padding: 1.5rem; }
+
+  .plant-card-category {
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+
+  .plant-card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.3rem;
+  }
+
+  .plant-card-subtitle {
+    font-size: 0.78rem;
+    color: #8a7060;
+    font-style: italic;
+    margin-bottom: 0.75rem;
+  }
+
+  .plant-card-info {
+    display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem;
+  }
+
+  .info-chip {
+    font-size: 0.7rem;
+    padding: 0.2rem 0.6rem;
+    background: var(--mist);
+    color: var(--moss);
+    border-radius: 100px;
+    font-weight: 500;
+  }
+
+  .plant-card-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid rgba(44,26,14,0.06);
+    padding-top: 1rem;
+  }
+
+  .plant-price {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--moss);
+    font-family: 'Playfair Display', serif;
+  }
+
+  .plant-price span {
+    font-size: 0.75rem;
+    font-family: 'DM Sans', sans-serif;
+    color: #8a7060;
+    font-weight: 400;
+  }
+
+  .btn-add {
+    background: var(--moss);
+    color: white;
+    border: none;
+    padding: 0.55rem 1.2rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .btn-add:hover { background: var(--earth); transform: scale(1.03); }
+
+  /* ABOUT */
+  #about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .about-visual {
+    position: relative;
+    height: 500px;
+  }
+
+  .about-bg-card {
+    position: absolute;
+    border-radius: 24px;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  .about-main-card {
+    inset: 0;
+    background: linear-gradient(145deg, var(--moss), var(--earth));
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .about-main-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    opacity: 0.7;
+    mix-blend-mode: luminosity;
+  }
+
+  .about-float-card {
+    background: var(--cream);
+    border: 1px solid var(--sand);
+    padding: 1.25rem 1.5rem;
+    border-radius: 16px;
+    box-shadow: 0 10px 40px rgba(44,26,14,0.12);
+  }
+
+  .about-float-1 {
+    bottom: 2rem; left: -2rem; right: 4rem;
+  }
+
+  .about-float-1 .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+  }
+
+  .mission-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-style: italic;
+    color: var(--earth);
+    line-height: 1.5;
+  }
+
+  .about-float-2 {
+    top: 2rem; right: -1.5rem;
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  .about-float-2 .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    color: var(--moss);
+    font-weight: 700;
+    display: block;
+  }
+
+  .about-float-2 .lbl {
+    font-size: 0.7rem;
+    color: #8a7060;
+    font-weight: 500;
+  }
+
+  .about-values {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 1rem; margin-top: 2.5rem;
+  }
+
+  .value-card {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 1.25rem;
+    border-left: 3px solid var(--sage);
+  }
+
+  .value-icon {
+    width: 36px; height: 36px;
+    margin-bottom: 0.5rem;
+    color: var(--sage);
+  }
+
+  .value-icon svg { width: 100%; height: 100%; }
+
+  .value-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 0.35rem;
+  }
+
+  .value-desc { font-size: 0.78rem; color: #6a5848; line-height: 1.5; }
+
+  /* HOW IT WORKS */
+  #how {
+    background: var(--moss);
+    text-align: center;
+  }
+
+  #how .section-title { color: var(--cream); }
+  #how .section-label { color: var(--leaf); }
+  #how .section-desc { color: rgba(245,237,216,0.7); margin: 0 auto 3.5rem; }
+
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    position: relative;
+  }
+
+  .steps::before {
+    content: '';
+    position: absolute;
+    top: 2.5rem; left: 12%; right: 12%;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--leaf) 0, var(--leaf) 8px, transparent 8px, transparent 16px);
+    opacity: 0.4;
+  }
+
+  .step {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(168,201,127,0.2);
+    border-radius: 20px;
+    padding: 2rem 1.5rem;
+    position: relative;
+    transition: transform 0.3s, background 0.3s;
+  }
+
+  .step:hover {
+    transform: translateY(-6px);
+    background: rgba(255,255,255,0.14);
+  }
+
+  .step-num {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--leaf);
+    color: var(--earth);
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 900;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1.25rem;
+  }
+
+  .step-icon {
+    width: 36px; height: 36px;
+    margin: 0 auto 0.75rem;
+    color: var(--leaf);
+  }
+
+  .step-icon svg { width: 100%; height: 100%; }
+
+  .step-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.05rem;
+    color: var(--cream);
+    margin-bottom: 0.5rem;
+  }
+
+  .step-desc { font-size: 0.82rem; color: rgba(245,237,216,0.65); line-height: 1.6; }
+
+  /* WHY US */
+  #why {
+    background: var(--sand);
+  }
+
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 3rem;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    border-top: 4px solid var(--sage);
+    transition: transform 0.3s;
+  }
+
+  .why-card:hover { transform: translateY(-4px); }
+
+  .why-icon {
+    width: 44px; height: 44px;
+    margin-bottom: 1.25rem;
+    color: var(--moss);
+  }
+
+  .why-icon svg { width: 100%; height: 100%; }
+
+  .why-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .why-desc { font-size: 0.85rem; color: #6a5848; line-height: 1.7; }
+
+  /* CONTACT */
+  #contact {
+    background: var(--earth);
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: start;
+  }
+
+  #contact .section-title { color: var(--cream); }
+  #contact .section-label { color: var(--leaf); }
+  #contact .section-desc { color: rgba(245,237,216,0.65); }
+
+  .contact-info { margin-top: 2.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .contact-item {
+    display: flex; gap: 1rem; align-items: flex-start;
+  }
+
+  .contact-icon {
+    width: 42px; height: 42px;
+    background: rgba(168,201,127,0.12);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid rgba(168,201,127,0.2);
+    color: var(--leaf);
+    padding: 9px;
+  }
+
+  .contact-icon svg { width: 100%; height: 100%; }
+
+  .contact-item-title {
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 0.25rem;
+  }
+
+  .contact-item-val {
+    font-size: 0.9rem;
+    color: var(--cream);
+    line-height: 1.5;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(168,201,127,0.15);
+    border-radius: 24px;
+    padding: 2.5rem;
+    backdrop-filter: blur(8px);
+  }
+
+  .form-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    color: var(--cream);
+    margin-bottom: 1.75rem;
+  }
+
+  .form-group { margin-bottom: 1.25rem; }
+
+  .form-group label {
+    display: block;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--sage);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-group input, .form-group select, .form-group textarea {
+    width: 100%;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(168,201,127,0.2);
+    border-radius: 12px;
+    padding: 0.85rem 1.1rem;
+    color: var(--cream);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(245,237,216,0.3); }
+
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--leaf);
+  }
+
+  .form-group select option { background: var(--earth); }
+
+  .form-group textarea { resize: vertical; min-height: 100px; }
+
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+
+  .btn-submit {
+    width: 100%;
+    background: var(--leaf);
+    color: var(--earth);
+    border: none;
+    padding: 1rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    margin-top: 0.5rem;
+  }
+
+  .btn-submit:hover { background: var(--accent); transform: translateY(-2px); }
+
+  /* FOOTER */
+  footer {
+    background: #1A0F06;
+    padding: 3rem 4rem 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 2rem;
+    border-top: 1px solid rgba(168,201,127,0.1);
+  }
+
+  .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--cream);
+    font-weight: 700;
+  }
+
+  .footer-logo span {
+    display: block;
+    font-size: 0.65rem;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    color: var(--sage);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.15rem;
+  }
+
+  .footer-links {
+    display: flex; gap: 2rem; list-style: none;
+  }
+
+  .footer-links a {
+    text-decoration: none;
+    font-size: 0.8rem;
+    color: rgba(245,237,216,0.5);
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--leaf); }
+
+  .footer-copy {
+    font-size: 0.75rem;
+    color: rgba(245,237,216,0.3);
+  }
+
+  /* MODAL */
+  .modal-overlay {
+    position: fixed; inset: 0; z-index: 200;
+    background: rgba(44,26,14,0.7);
+    backdrop-filter: blur(6px);
+    display: none; align-items: center; justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--white);
+    border-radius: 24px;
+    padding: 2.5rem;
+    max-width: 500px; width: 90%;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+
+  @keyframes modalIn {
+    from { opacity: 0; transform: scale(0.9) translateY(20px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+
+  .modal-close {
+    position: absolute; top: 1.5rem; right: 1.5rem;
+    background: var(--sand); border: none; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 50%;
+    font-size: 1rem; display: flex; align-items: center; justify-content: center;
+    transition: background 0.2s;
+  }
+
+  .modal-close:hover { background: var(--mist); }
+
+  .modal-plant-icon {
+    width: 100%; height: 200px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 1.25rem;
+  }
+
+  .modal-plant-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; font-weight: 800;
+    margin-bottom: 0.25rem;
+  }
+
+  .modal-plant-latin {
+    font-style: italic; color: var(--sage); font-size: 0.9rem; margin-bottom: 1.25rem;
+  }
+
+  .modal-details {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; margin-bottom: 1.5rem;
+  }
+
+  .modal-detail {
+    background: var(--cream);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+  }
+
+  .modal-detail-label {
+    font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.1em;
+    color: var(--sage); font-weight: 600; margin-bottom: 0.2rem;
+  }
+
+  .modal-detail-val { font-size: 0.9rem; font-weight: 500; color: var(--earth); }
+
+  .modal-desc { font-size: 0.88rem; color: #6a5848; line-height: 1.7; margin-bottom: 1.5rem; }
+
+  .modal-footer {
+    display: flex; align-items: center; justify-content: space-between;
+    border-top: 1px solid var(--sand); padding-top: 1.5rem;
+  }
+
+  .modal-price {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem; color: var(--moss); font-weight: 700;
+  }
+
+  .modal-price small { font-family: 'DM Sans', sans-serif; font-size: 0.8rem; color: #8a7060; font-weight: 400; }
+
+  /* CART BADGE */
+  .cart-btn {
+    position: relative;
+    background: var(--leaf);
+    border: none; cursor: pointer;
+    padding: 0.5rem 1rem;
+    border-radius: 100px;
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--earth);
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: all 0.2s;
+  }
+
+  .cart-btn:hover { background: var(--accent); }
+
+  .cart-count {
+    background: var(--earth);
+    color: white;
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    font-size: 0.65rem;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700;
+  }
+
+  /* TOAST */
+  .toast {
+    position: fixed; bottom: 2rem; right: 2rem; z-index: 300;
+    background: var(--moss);
+    color: white;
+    padding: 0.85rem 1.5rem;
+    border-radius: 100px;
+    font-size: 0.88rem;
+    font-weight: 500;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.2);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.4s;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 2rem; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { display: none; }
+    .hero-left, section { padding: 5rem 2rem; }
+    #about, #contact { grid-template-columns: 1fr; }
+    .about-visual { height: 300px; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .steps::before { display: none; }
+    .why-grid { grid-template-columns: 1fr; }
+    footer { flex-direction: column; text-align: center; padding: 2rem; }
+    #catalog { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+    <div class="nav-logo-text">
+      OJIMESI
+      <span>Environmental Restoration</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#about">About Us</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#why">Why Choose Us</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 Cart
+        <span class="cart-count" id="cartCount">0</span>
+      </button>
+    </li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" style="padding:0; display:block;">
+  <!-- PHOTO SLIDESHOW BACKGROUND -->
+  <div class="hero-slideshow" id="heroSlideshow">
+    <div class="hero-slide active" style="background-image:url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1448375240586-882707db888b?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1518531933037-91b2f5f229cc?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1585320806297-9794b3e4eeae?w=1600&q=80')"></div>
+    <div class="hero-slide" style="background-image:url('https://images.unsplash.com/photo-1501854140801-50d01698950b?w=1600&q=80')"></div>
+  </div>
+  <div style="display:grid; grid-template-columns:1fr 1fr; position:relative; z-index:2;">
+    <div class="hero-bg-pattern"></div>
+    <div class="hero-left">
+      <div class="hero-badge">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+        Restoring Ecosystems, One Seedling at a Time
+      </div>
+      <h1 class="hero-h1">Grow a <em>Greener</em><br>Tomorrow</h1>
+      <p class="hero-desc">Ojimesi Environmental Restoration grows and supplies premium native seedlings for reforestation, landscaping, and ecological restoration — rooted in sustainability, grown with purpose.</p>
+      <div class="hero-actions">
+        <a href="#catalog" class="btn-primary">Browse Plant Catalog</a>
+        <a href="#about" class="btn-outline">Our Story</a>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-plant-grid">
+        <div class="hero-plant-card large" onclick="openPlantModal(0)">
+          <img class="plant-emoji" src="https://images.unsplash.com/photo-1567333126-6bb3a5ed9b8a?w=160&q=80" alt="African Mahogany">
+          <div>
+            <div class="plant-card-name">African Mahogany</div>
+            <div class="plant-card-price">From K 15.00 / seedling</div>
+            <span class="plant-card-tag">Bestseller</span>
+          </div>
+        </div>
+        <div class="hero-plant-card" onclick="openPlantModal(1)">
+          <img class="plant-emoji" src="https://images.unsplash.com/photo-1611735341450-74d61e660ad2?w=200&q=80" alt="Moringa">
+          <div class="plant-card-name">Moringa</div>
+          <div class="plant-card-price">From K 8.00</div>
+          <span class="plant-card-tag">Medicinal</span>
+        </div>
+        <div class="hero-plant-card" onclick="openPlantModal(2)">
+          <img class="plant-emoji" src="https://images.unsplash.com/photo-1549542175-2e2a88cca4e7?w=200&q=80" alt="Bamboo">
+          <div class="plant-card-name">Bamboo</div>
+          <div class="plant-card-price">From K 12.00</div>
+          <span class="plant-card-tag">Fast Growth</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-stats" style="border-top: 1px solid rgba(168,201,127,0.15); padding-top:2.5rem; padding-bottom:3rem; position:relative; z-index:2;">
+    <div class="stat">
+      <span class="stat-num">50+</span>
+      <span class="stat-label">Plant Species</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">10K+</span>
+      <span class="stat-label">Seedlings Sold</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">8+</span>
+      <span class="stat-label">Years Growing</span>
+    </div>
+    <div class="stat">
+      <span class="stat-num">100%</span>
+      <span class="stat-label">Eco-Certified</span>
+    </div>
+  </div>
+  <!-- Slide navigation dots -->
+  <div class="slide-dots" id="slideDots">
+    <button class="slide-dot active" onclick="goToSlide(0)"></button>
+    <button class="slide-dot" onclick="goToSlide(1)"></button>
+    <button class="slide-dot" onclick="goToSlide(2)"></button>
+    <button class="slide-dot" onclick="goToSlide(3)"></button>
+    <button class="slide-dot" onclick="goToSlide(4)"></button>
+  </div>
+</section>
+
+<!-- CATALOG -->
+<section id="catalog">
+  <div class="catalog-header">
+    <div>
+      <div class="section-label">Our Collection</div>
+      <h2 class="section-title">Plant Catalog</h2>
+      <div class="filter-tabs">
+        <button class="filter-tab active" onclick="filterCatalog('all', this)">All Plants</button>
+        <button class="filter-tab" onclick="filterCatalog('timber', this)">Timber Trees</button>
+        <button class="filter-tab" onclick="filterCatalog('fruit', this)">Fruit Trees</button>
+        <button class="filter-tab" onclick="filterCatalog('medicinal', this)">Medicinal</button>
+        <button class="filter-tab" onclick="filterCatalog('ornamental', this)">Ornamental</button>
+        <button class="filter-tab" onclick="filterCatalog('indigenous', this)">Indigenous</button>
+      </div>
+    </div>
+    <div class="section-desc" style="margin: 0; font-size:0.88rem;">
+      Click any plant card for detailed information and growing tips.
+    </div>
+  </div>
+
+  <div class="catalog-grid" id="catalogGrid">
+    <!-- Cards rendered by JS -->
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-bg-card about-main-card"><img src="https://images.unsplash.com/photo-1504701954957-2010ec3bcec1?w=800&q=80" alt="Nursery seedlings"></div>
+    <div class="about-bg-card about-float-card about-float-1">
+      <div>
+        <div class="label">Our Mission</div>
+        <div class="mission-text">"To restore Africa's natural ecosystems through accessible, quality seedlings grown by local hands."</div>
+      </div>
+    </div>
+    <div class="about-bg-card about-float-card about-float-2">
+      <span class="num">95%</span>
+      <span class="lbl">Survival Rate</span>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">Company Profile</div>
+    <h2 class="section-title">Growing Roots in<br>Restoration</h2>
+    <p class="section-desc">Founded with a passion for reversing deforestation, Ojimesi Environmental Restoration has been a trusted supplier of quality seedlings for farmers, institutions, conservancies, and individuals committed to ecological renewal.</p>
+    <p class="section-desc" style="margin-top:1rem;">We operate a state-of-the-art nursery where each seedling is carefully propagated from indigenous and exotic species, hardened for field conditions, and made available at fair, competitive prices.</p>
+
+    <div class="about-values">
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg></div>
+        <div class="value-title">Sustainability First</div>
+        <div class="value-desc">Every plant we grow contributes to a healthier planet and restored biodiversity.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2v-4M9 21H5a2 2 0 0 1-2-2v-4m0 0h18"/></svg></div>
+        <div class="value-title">Science-Backed</div>
+        <div class="value-desc">Our propagation methods are backed by horticultural research and field expertise.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <div class="value-title">Community-Rooted</div>
+        <div class="value-desc">We partner with local farmers and institutions to scale green restoration efforts.</div>
+      </div>
+      <div class="value-card">
+        <div class="value-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+        <div class="value-title">Bulk Ready</div>
+        <div class="value-desc">From single purchases to large-scale orders for reforestation programs.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-label">Simple Process</div>
+  <h2 class="section-title">How to Order Seedlings</h2>
+  <p class="section-desc">Getting your seedlings from Ojimesi is straightforward — from browse to planting in just a few easy steps.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg></div>
+      <div class="step-title">Browse Catalog</div>
+      <div class="step-desc">Explore our catalog of 50+ plant species. Filter by type, use, or growing condition.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg></div>
+      <div class="step-title">Add to Order</div>
+      <div class="step-desc">Select quantities and species. Mix and match seedlings for your project needs.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15v1.92z"/></svg></div>
+      <div class="step-title">Confirm & Pay</div>
+      <div class="step-desc">Contact us to confirm availability, discuss bulk pricing, and arrange payment.</div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13" rx="1"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+      <div class="step-title">Collect or Deliver</div>
+      <div class="step-desc">Pick up from our nursery or arrange delivery. Seedlings come with care guides.</div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div style="max-width: 550px; margin-bottom: 0;">
+    <div class="section-label">Why Ojimesi</div>
+    <h2 class="section-title">Quality You Can<br>Count On</h2>
+  </div>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+      <div class="why-title">Locally Grown Nursery</div>
+      <div class="why-desc">Our seedlings are grown in-house under expert supervision — not sourced from unknown suppliers. What you see is what you get.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg></div>
+      <div class="why-title">Species Documentation</div>
+      <div class="why-desc">Every plant comes with species cards including scientific name, care requirements, uses, and expected growth timeline.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+      <div class="why-title">Competitive Pricing</div>
+      <div class="why-desc">Fair, transparent pricing for individual buyers and bulk discounts for NGOs, schools, conservancies, and government projects.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+      <div class="why-title">Ecological Focus</div>
+      <div class="why-desc">We prioritize indigenous species that restore natural ecosystems rather than introduce invasive varieties.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+      <div class="why-title">Expert Guidance</div>
+      <div class="why-desc">Our team provides planting advice, soil recommendations, and aftercare support to ensure your seedlings thrive.</div>
+    </div>
+    <div class="why-card">
+      <div class="why-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg></div>
+      <div class="why-title">Bulk Order Ready</div>
+      <div class="why-desc">We can fulfill large-scale orders for reforestation programs with advance notice. Contact us to discuss your project requirements.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div>
+    <div class="section-label">Get In Touch</div>
+    <h2 class="section-title" style="color:var(--cream);">Let's Grow<br>Together</h2>
+    <p class="section-desc">Whether you need seedlings for your home garden, farm, or large-scale restoration project — we're here to help.</p>
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+        <div>
+          <div class="contact-item-title">Nursery Location</div>
+          <div class="contact-item-val">Ojimesi Nursery, Environmental Zone<br>Lusaka, Zambia</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.5a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 15v1.92z"/></svg></div>
+        <div>
+          <div class="contact-item-title">Phone / WhatsApp</div>
+          <div class="contact-item-val">+260 XXX XXX XXX</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+        <div>
+          <div class="contact-item-title">Email</div>
+          <div class="contact-item-val"><a href="mailto:info@ojimesi.com" style="color:var(--cream);">info@ojimesi.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></div>
+        <div>
+          <div class="contact-item-title">Nursery Hours</div>
+          <div class="contact-item-val">Mon – Sat: 7:00 AM – 5:00 PM<br>Sunday: 8:00 AM – 12:00 PM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="contact-form">
+    <div class="form-title">Request Seedlings or Enquire</div>
+    <div class="form-row">
+      <div class="form-group">
+        <label>Full Name</label>
+        <input type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label>Phone / WhatsApp</label>
+        <input type="text" placeholder="+260...">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>Email Address</label>
+      <input type="email" placeholder="you@example.com">
+    </div>
+    <div class="form-group">
+      <label>Purpose of Purchase</label>
+      <select>
+        <option value="">Select purpose...</option>
+        <option>Home Garden</option>
+        <option>Farm / Agroforestry</option>
+        <option>Reforestation Project</option>
+        <option>Landscaping</option>
+        <option>School / Institution</option>
+        <option>NGO / Government</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>Message / Enquiry</label>
+      <textarea placeholder="Tell us about the species or quantities you need, your project, or any questions..."></textarea>
+    </div>
+    <button class="btn-submit" onclick="submitForm()">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:inline-block;vertical-align:middle;margin-right:6px;"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
+      Send Enquiry
+    </button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    OJIMESI ENVIRONMENTAL RESTORATION
+    <span>Growing a greener tomorrow</span>
+  </div>
+  <ul class="footer-links">
+    <li><a href="#catalog">Catalog</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <div class="footer-copy">© 2025 Ojimesi Environmental Restoration. All rights reserved.</div>
+</footer>
+
+<!-- PLANT MODAL -->
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal(event)">
+  <div class="modal" id="plantModal">
+    <button class="modal-close" onclick="closeModalDirect()">✕</button>
+    <div class="modal-plant-icon" id="modalIcon"></div>
+    <div class="modal-plant-name" id="modalName"></div>
+    <div class="modal-plant-latin" id="modalLatin"></div>
+    <div class="modal-details" id="modalDetails"></div>
+    <p class="modal-desc" id="modalDesc"></p>
+    <div class="modal-footer">
+      <div>
+        <div class="modal-price" id="modalPrice"></div>
+      </div>
+      <button class="btn-add" id="modalAddBtn" onclick="addFromModal()">Add to Order</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+const plants = [
+  {
+    img: "https://tse4.mm.bing.net/th/id/OIP.cK1r51pENcBum1b0fCz-8wHaLG?rs=1&pid=ImgDetMain&o=7&rm=3",
+    name: "African Mahogany", latin: "Khaya senegalensis",
+    category: "timber", badge: "popular",
+    price: "K 15.00", priceNum: 15,
+    chips: ["Full Sun", "Fast Growth", "Timber"],
+    details: { "Height": "Up to 30m", "Growth Rate": "Fast", "Soil": "Well-drained", "Water Need": "Moderate" },
+    desc: "African Mahogany is one of the most sought-after timber trees for reforestation. Hardy, fast-growing, and multipurpose — ideal for agroforestry, woodlots, and large-scale planting projects.",
+  },
+  {
+    img: "https://cdn.bigislandnow.com/file/bigislandnow/2023/06/Moringa_2-scaled.jpg",
+    name: "Moringa", latin: "Moringa oleifera",
+    category: "medicinal", badge: "new",
+    price: "K 8.00", priceNum: 8,
+    chips: ["Full Sun", "Drought Tolerant", "Edible"],
+    details: { "Height": "3–12m", "Growth Rate": "Very Fast", "Soil": "Sandy/Loam", "Water Need": "Low" },
+    desc: "Known as the 'miracle tree', Moringa is rich in nutrients and has deep medicinal properties. Perfect for household food security, school gardens, and water purification projects.",
+  },
+  {
+    img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSv7cvR3Q88f_iGC6BTNMatR7nqgyaRPdfVjA&s",
+    name: "Bamboo", latin: "Bambusa vulgaris",
+    category: "timber", badge: "eco",
+    price: "K 12.00", priceNum: 12,
+    chips: ["Full Sun", "Fast Growth", "Construction"],
+    details: { "Height": "Up to 20m", "Growth Rate": "Extremely Fast", "Soil": "Any", "Water Need": "Moderate-High" },
+    desc: "Bamboo is the fastest-growing plant on earth. Excellent for erosion control, windbreaks, and sustainable construction. A high-value crop with ready market demand.",
+  },
+  {
+    img: "data:image/jpeg;base64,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",
+    name: "Jacaranda", latin: "Jacaranda mimosifolia",
+    category: "ornamental", badge: "",
+    price: "K 18.00", priceNum: 18,
+    chips: ["Full Sun", "Ornamental", "Shade Tree"],
+    details: { "Height": "5–15m", "Growth Rate": "Moderate", "Soil": "Well-drained", "Water Need": "Low" },
+    desc: "With its stunning purple bloom, the Jacaranda is a beloved ornamental and shade tree. Perfect for urban parks, avenues, and institutional landscaping.",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1587400509745-6a0a5e58cc24?w=600&q=80",
+    name: "Lemon Tree", latin: "Citrus limon",
+    category: "fruit", badge: "popular",
+    price: "K 25.00", priceNum: 25,
+    chips: ["Full Sun", "Fruit", "Home Garden"],
+    details: { "Height": "3–6m", "Growth Rate": "Moderate", "Soil": "Loamy", "Water Need": "Moderate" },
+    desc: "A productive citrus tree suited to Zambia's climate. Starts fruiting within 2–3 years. Ideal for home gardens, small farms, and commercial citrus operations.",
+  },
+  {
+    img: "https://images.unsplash.com/photo-1448375240586-882707db888b?w=600&q=80",
+    name: "Wild Fig", latin: "Ficus sycomorus",
+    category: "indigenous", badge: "eco",
+    price: "K 10.00", priceNum: 10,
+    chips: ["Shade", "Indigenous", "Wildlife"],
+    details: { "Height": "Up to 20m", "Growth Rate": "Moderate", "Soil": "Deep alluvial", "Water Need": "Moderate-High" },
+    desc: "An iconic indigenous African tree that supports hundreds of wildlife species. Essential for riparian restoration, wildlife corridors, and sacred grove projects.",
+  },
+  {
+    img: "https://i0.wp.com/treespiritwisdom.com/wp-content/uploads/2018/07/istock-859328754.jpg?fit=800%2C1200&ssl=1",
+    name: "Teak", latin: "Tectona grandis",
+    category: "timber", badge: "",
+    price: "K 20.00", priceNum: 20,
+    chips: ["Full Sun", "Premium Timber", "Long-lived"],
+    details: { "Height": "40m+", "Growth Rate": "Moderate", "Soil": "Well-drained", "Water Need": "Moderate" },
+    desc: "Teak is one of the world's most valuable hardwoods. A long-term investment crop with premium international market value. Great for commercial woodlots and investment forestry.",
+  },
+  {
+    img: "https://i0.wp.com/treespiritwisdom.com/wp-content/uploads/2018/07/istock-859328754.jpg?fit=800%2C1200&ssl=1",
+    name: "Bougainvillea", latin: "Bougainvillea spectabilis",
+    category: "ornamental", badge: "new",
+    price: "K 9.00", priceNum: 9,
+    chips: ["Full Sun", "Low Maintenance", "Flowering"],
+    details: { "Height": "1–12m", "Growth Rate": "Fast", "Soil": "Sandy/Any", "Water Need": "Low" },
+    desc: "Vibrant, drought-tolerant, and virtually maintenance-free. Bougainvillea transforms fences, walls, and gardens with brilliant colour year-round.",
+  },
+];
+
+let cart = [];
+let currentModalPlant = null;
+
+function renderCatalog(filter = 'all') {
+  const grid = document.getElementById('catalogGrid');
+  const filtered = filter === 'all' ? plants : plants.filter(p => p.category === filter);
+  grid.innerHTML = filtered.map((p, i) => `
+    <div class="plant-card" onclick="openPlantModal(${plants.indexOf(p)})">
+      <div class="plant-card-img">
+        <img src="${p.img}" alt="${p.name}" loading="lazy">
+        ${p.badge === 'new' ? '<span class="badge-new">New</span>' :
+          p.badge === 'popular' ? '<span class="badge-popular">Popular</span>' :
+          p.badge === 'eco' ? '<span class="badge-eco">Eco Pick</span>' : ''}
+      </div>
+      <div class="plant-card-body">
+        <div class="plant-card-category">${p.category.charAt(0).toUpperCase() + p.category.slice(1)}</div>
+        <div class="plant-card-title">${p.name}</div>
+        <div class="plant-card-subtitle">${p.latin}</div>
+        <div class="plant-card-info">
+          ${p.chips.map(c => `<span class="info-chip">${c}</span>`).join('')}
+        </div>
+        <div class="plant-card-footer">
+          <div class="plant-price">${p.price} <span>/ seedling</span></div>
+          <button class="btn-add" onclick="event.stopPropagation(); addToCart(${plants.indexOf(p)})">Add</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function filterCatalog(cat, btn) {
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  renderCatalog(cat);
+}
+
+function openPlantModal(idx) {
+  const p = plants[idx];
+  currentModalPlant = idx;
+  document.getElementById('modalIcon').innerHTML = `<img src="${p.img}" alt="${p.name}" style="width:100%;height:100%;object-fit:cover;border-radius:12px;">`;
+  document.getElementById('modalName').textContent = p.name;
+  document.getElementById('modalLatin').textContent = p.latin;
+  document.getElementById('modalDesc').textContent = p.desc;
+  document.getElementById('modalPrice').innerHTML = `${p.price} <small>/ seedling</small>`;
+  document.getElementById('modalDetails').innerHTML = Object.entries(p.details).map(([k,v]) => `
+    <div class="modal-detail">
+      <div class="modal-detail-label">${k}</div>
+      <div class="modal-detail-val">${v}</div>
+    </div>
+  `).join('');
+  document.getElementById('modalOverlay').classList.add('open');
+}
+
+function closeModal(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModalDirect();
+}
+
+function closeModalDirect() {
+  document.getElementById('modalOverlay').classList.remove('open');
+}
+
+function addFromModal() {
+  if (currentModalPlant !== null) addToCart(currentModalPlant);
+  closeModalDirect();
+}
+
+function addToCart(idx) {
+  cart.push(plants[idx]);
+  document.getElementById('cartCount').textContent = cart.length;
+  showToast(`🌱 ${plants[idx].name} added to your order!`);
+}
+
+function openCart() {
+  if (cart.length === 0) {
+    showToast('Your cart is empty. Browse our catalog!');
+    return;
+  }
+  const total = cart.reduce((s, p) => s + p.priceNum, 0);
+  const names = cart.map(p => p.name).join(', ');
+  showToast(`🛒 ${cart.length} item(s): ${names} — Total: K ${total.toFixed(2)}`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+   t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer = setTimeout(() => t.classList.remove('show'), 3500);
+}
+
+function submitForm() {
+  showToast('Thank you! We will be in touch shortly.');
+}
+
+renderCatalog();
+
+// HERO SLIDESHOW
+let currentSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.slide-dot');
+
+function goToSlide(n) {
+  slides[currentSlide].classList.remove('active');
+  dots[currentSlide].classList.remove('active');
+  currentSlide = n;
+  slides[currentSlide].classList.add('active');
+  dots[currentSlide].classList.add('active');
+}
+
+setInterval(() => {
+  goToSlide((currentSlide + 1) % slides.length);
+}, 5000);
+</script>
+</body>
+</html>
